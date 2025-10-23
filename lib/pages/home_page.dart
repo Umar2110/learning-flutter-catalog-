@@ -9,10 +9,12 @@ class HomePage extends StatelessWidget {
     String name = "Code Pur";
 
     return Scaffold(
-      appBar: AppBar(title: Center(child: Text("Catalog App"))),
+      appBar: AppBar(title: Center(
+        child: Text("Catalog App"))),
       drawer: Drawer(),
 
-      body: Center(child: Text('Welcome to $days days of flutter by $name')),
+      body: Center(
+        child: Text('Welcome to $days days of flutter by $name')),
     );
   }
 }
