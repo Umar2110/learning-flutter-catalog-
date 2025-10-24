@@ -33,11 +33,11 @@ class MyApp extends StatelessWidget {
       ),
       darkTheme: ThemeData(brightness: Brightness.light),
 
-      initialRoute: "login",
+      initialRoute: "/home",
 
       routes: {
         '/': (context) => LoginPage(),
-        MyRoutes.homeRoute:(context) => HomePage(),
+        MyRoutes.homeRoute: (context) => HomePage(),
         MyRoutes.loginRoute: (context) => LoginPage(),
       },
     );

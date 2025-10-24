@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_catalouge/widgets/drawer.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -9,12 +10,10 @@ class HomePage extends StatelessWidget {
     String name = "Code Pur";
 
     return Scaffold(
-      appBar: AppBar(title: Center(
-        child: Text("Catalog App"))),
-      drawer: Drawer(),
+      appBar: AppBar(title: Center(child: Text("Catalog App"))),
+      drawer: MyDrawer(),
 
-      body: Center(
-        child: Text('Welcome to $days days of flutter by $name')),
+      body: Center(child: Text('Welcome to $days days of flutter by $name')),
     );
   }
 }
