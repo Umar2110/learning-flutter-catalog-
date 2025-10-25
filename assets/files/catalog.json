@@ -3,7 +3,7 @@
     [
    
     {
-        "id": "phone001",
+        "id": 1,
         "name": "Xiaomi Redmi Note 7",
         "desc": "Xiaomi Redmi Note 7 launched in 2019 (5th generation)",
         "princ" : 1000,
@@ -11,7 +11,7 @@
         "image": "https://media.gettyimages.com/id/1177715341/photo/in-this-photo-illustration-a-redmi-note-7-pro-with-a-little.jpg?s=1024x1024&w=gi&k=20&c=r0027iTYEmFuCL6UWRq6uxUuC_rQrSaZmDNnLTxkSiI="
     },
     {
-        "id": "phone002",
+        "id": 2,
         "name": "Samsung Galaxy S10",
         "desc": "Samsung Galaxy S10 launched in 2019",
         "price" : 2000,
@@ -19,7 +19,7 @@
         "image": "hhttps://media.gettyimages.com/id/1172713040/photo/a-samsung-galaxy-s10-smartphone-taken-on-march-20-2019.jpg?s=612x612&w=0&k=20&c=AUxr_OAfbSmDeRypvPrFdyvSvEImjDqHp3zfPOnqtjE="
     },
     {
-        "id": "phone003",
+        "id": 3,
         "name": "OnePlus 7T",
         "desc": "OnePlus 7T launched in 2019",
         "price" : 3000,
@@ -27,7 +27,7 @@
         "image": "https://media.gettyimages.com/id/1181431058/photo/beijing-china-liu-zuohu-founder-and-ceo-of-oneplus-speaks-during-a-product-launch-event-on.jpg?s=612x612&w=0&k=20&c=wFhMQIngHwkQf581pI7i3fUoTSs-6aCwaZ_Pazsi-BM="
     },
     {
-        "id": "phone004",
+        "id": 4,
         "name": "Google Pixel 4",
         "desc": "Google Pixel 4 launched in 2019",
         "price" : 4000,
@@ -35,7 +35,7 @@
         "image": "https://media.gettyimages.com/id/1223723681/photo/a-google-pixel-4-smartphone-taken-on-november-4-2019.jpg?s=612x612&w=0&k=20&c=cACmUtVek95ZAbPQdePTV9rzrsApAhhm26sPnm2XH4k="
     },
     {
-        "id": "phone005",
+        "id": 5,
         "name": "Huawei P30 Pro",
         "desc": "Huawei P30 Pro launched in 2019",
         "price" : 5000,
