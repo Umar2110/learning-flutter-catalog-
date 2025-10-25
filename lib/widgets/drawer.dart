@@ -21,6 +21,7 @@ class MyDrawer extends StatelessWidget {
                 accountName: Text('Umar'),
                 accountEmail: Text('umikhanllc@gmail.com'),
                 currentAccountPicture: CircleAvatar(
+                  radius: 50,
                   backgroundImage: NetworkImage(imageUrl),
                 ),
               ),
