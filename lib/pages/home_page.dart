@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_catalouge/models/catalog.dart';
 import 'package:flutter_catalouge/widgets/drawer.dart';
+import '../widgets/items_widget.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    int days = 30;
-    String name = "Code Pur";
+    final dummyList = List.generate(20, (index) => CatalogModel.items[0]);
 
     return Scaffold(
       appBar: AppBar(
@@ -17,19 +18,12 @@ class HomePage extends StatelessWidget {
       ),
       drawer: MyDrawer(),
 
-      body: Center(
-        child: Container(
-          constraints: BoxConstraints(
-            minHeight: 20,
-            minWidth: 40,
-            maxHeight: 60,
-            maxWidth: 80,
-          ),
-          // height: 200,
-          // width: 200,
-          color: Colors.green,
-          child: Container(height: 100, width: 90),
-        ),
+      body: ListView.builder(
+        padding: EdgeInsets.all(16),
+        itemBuilder: (context, index) {
+          return ItemsWidget(item: dummyList[index]);
+        },
+        itemCount: dummyList.length,
       ),
     );
   }
