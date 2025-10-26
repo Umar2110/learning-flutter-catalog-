@@ -26,12 +26,16 @@ class _HomePageState extends State<HomePage> {
     );
     var decodedData = jsonDecode(catalogJson);
     var productDAta = decodedData["products"];
+
+    CatalogModel.items = List.from(
+      productDAta,
+    ).map<Item>((item) => Item.fromMap(item)).toList();
+    setState(() {});
+    print(CatalogModel.items);
   }
 
   @override
   Widget build(BuildContext context) {
-    final dummyList = List.generate(20, (index) => CatalogModel.items[0]);
-
     return Scaffold(
       appBar: AppBar(
         title: Center(
@@ -40,12 +44,17 @@ class _HomePageState extends State<HomePage> {
       ),
       drawer: MyDrawer(),
 
-      body: ListView.builder(
-        padding: EdgeInsets.all(16),
-        itemBuilder: (context, index) {
-          return ItemsWidget(item: dummyList[index]);
-        },
-        itemCount: dummyList.length,
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: (CatalogModel.items != null && CatalogModel.items.isNotEmpty)
+            ? ListView.builder(
+                padding: EdgeInsets.all(16),
+                itemBuilder: (context, index) {
+                  return ItemsWidget(item: CatalogModel.items[index]);
+                },
+                itemCount: CatalogModel.items.length,
+              )
+            : Center(child: CircularProgressIndicator()),
       ),
     );
   }

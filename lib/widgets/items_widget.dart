@@ -4,6 +4,7 @@ import 'package:flutter_catalouge/models/catalog.dart';
 class ItemsWidget extends StatelessWidget {
   final Item item;
   const ItemsWidget({Key? key, required this.item})
+    // ignore: unnecessary_null_comparison
     : assert(item != null),
       super(key: key);
 

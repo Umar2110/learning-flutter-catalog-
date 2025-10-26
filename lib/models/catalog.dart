@@ -1,5 +1,5 @@
 class CatalogModel {
-  static final items = [
+  static List<Item> items = [
     Item(
       id: 1,
       name: "Samsung Galaxy S10",
@@ -28,4 +28,24 @@ class Item {
     required this.price,
     required this.image,
   });
+
+  factory Item.fromMap(Map<String, dynamic> map) {
+    return Item(
+      id: map["id"] ?? "",
+      name: map["name"] ?? "",
+      desc: map["desc"] ?? "",
+      price: int.tryParse(map["price"].toString()) ?? 0,
+      color: map["color"] ?? "",
+      image: map["image"] ?? "",
+    );
+  }
+
+  toMap() => {
+    "id": id,
+    "name": name,
+    "desc": desc,
+    "price": price,
+    "color": color,
+    "image": image,
+  };
 }

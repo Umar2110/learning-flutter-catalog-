@@ -6,7 +6,7 @@
         "id": 1,
         "name": "Xiaomi Redmi Note 7",
         "desc": "Xiaomi Redmi Note 7 launched in 2019 (5th generation)",
-        "princ" : 1000,
+        "price" : 1000,
         "color": "#3305a",
         "image": "https://media.gettyimages.com/id/1177715341/photo/in-this-photo-illustration-a-redmi-note-7-pro-with-a-little.jpg?s=1024x1024&w=gi&k=20&c=r0027iTYEmFuCL6UWRq6uxUuC_rQrSaZmDNnLTxkSiI="
     },

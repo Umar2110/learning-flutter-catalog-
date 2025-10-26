@@ -3,7 +3,6 @@ import 'package:flutter_catalouge/pages/home_page.dart';
 import 'package:flutter_catalouge/pages/login_page.dart';
 import 'package:flutter_catalouge/utils/routes.dart';
 import 'package:flutter_catalouge/widgets/theme.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 void main() {
   runApp(MyApp());
