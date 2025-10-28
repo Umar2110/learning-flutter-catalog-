@@ -31,7 +31,6 @@ class _HomePageState extends State<HomePage> {
       productDAta,
     ).map<Item>((item) => Item.fromMap(item)).toList();
     setState(() {});
-    print(CatalogModel.items);
   }
 
   @override
@@ -47,10 +46,35 @@ class _HomePageState extends State<HomePage> {
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: (CatalogModel.items != null && CatalogModel.items.isNotEmpty)
-            ? ListView.builder(
-                padding: EdgeInsets.all(16),
+            ? GridView.builder(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  mainAxisSpacing: 5,
+                ),
                 itemBuilder: (context, index) {
-                  return ItemsWidget(item: CatalogModel.items[index]);
+                  final item = CatalogModel.items[index];
+                  return Card(
+                    clipBehavior: Clip.antiAlias,
+                    elevation: 16,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: GridTile(
+                      header: Text(item.name),
+                      footer: Text(item.price.toString()),
+                      child: Container(
+                        width: 70,
+                        height: 70,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12),
+                          image: DecorationImage(
+                            image: NetworkImage(item.image),
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
                 },
                 itemCount: CatalogModel.items.length,
               )
