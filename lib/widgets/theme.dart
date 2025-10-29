@@ -6,7 +6,7 @@ class MyTheme {
     primarySwatch: Colors.deepPurple,
     fontFamily: GoogleFonts.poppins().fontFamily,
 
-    textTheme: Theme.of(context).textTheme,
+    textTheme: GoogleFonts.poppinsTextTheme(Theme.of(context).textTheme),
     appBarTheme: AppBarTheme(
       color: Colors.white,
       elevation: 0.0,
@@ -19,7 +19,7 @@ class MyTheme {
 
   //Colors
 
-  static Color creamColor = Color.fromARGB(253, 255, 95, 95);
+  static Color creamColor = Color.fromARGB(252, 74, 60, 60);
   static Color darkBluish = Color.fromARGB(255, 3, 11, 88);
   static Color grey = Color.fromARGB(255, 243, 243, 239);
   static Color darkgrey = Color.fromARGB(255, 122, 122, 117);
