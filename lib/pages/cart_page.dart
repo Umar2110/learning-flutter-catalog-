@@ -7,6 +7,13 @@ class MyCart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(backgroundColor: context.cardColor);
+    return Scaffold(
+      backgroundColor: context.cardColor,
+      appBar: AppBar(
+        title: "Cart".text.color(context.primaryColor).make().centered(),
+        backgroundColor: Colors.transparent,
+        foregroundColor: context.primaryColor,
+      ),
+    );
   }
 }
