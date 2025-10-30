@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_catalouge/models/catalog.dart';
+import 'package:flutter_catalouge/utils/routes.dart';
 import 'package:flutter_catalouge/widgets/theme.dart';
 import 'package:velocity_x/velocity_x.dart';
 
@@ -13,14 +14,15 @@ class HomeDetailsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(),
       bottomNavigationBar: ButtonBar(
         buttonPadding: Vx.mOnly(right: 16),
         alignment: MainAxisAlignment.spaceBetween,
         children: [
           "\$${catalog.price}".text.bold.xl3.make(),
           ElevatedButton(
-            onPressed: () {},
-            child: "Buy".text.xl.make(),
+            onPressed: () => Navigator.pushNamed(context, MyRoutes.cartRoute),
+            child: "Add to Cart".text.xl.make(),
 
             style: ButtonStyle(
               shape: MaterialStateProperty.all(StadiumBorder()),
@@ -29,8 +31,8 @@ class HomeDetailsPage extends StatelessWidget {
           ).w40(context),
         ],
       ).px8(),
-      appBar: AppBar(),
-      backgroundColor: Vx.white,
+
+      backgroundColor: const Color.fromARGB(255, 250, 246, 246),
       body: SafeArea(
         left: false,
         right: false,
@@ -44,9 +46,11 @@ class HomeDetailsPage extends StatelessWidget {
             Expanded(
               child: VxArc(
                 height: 30.0,
+
                 arcType: VxArcType.convey,
                 edge: VxEdge.top,
                 child: Container(
+                  // width: wFull(context),
                   child: Column(
                     children: [
                       catalog.name.text.lg
@@ -57,11 +61,18 @@ class HomeDetailsPage extends StatelessWidget {
                       catalog.desc.text
                           .textStyle(context.captionStyle)
                           .xs
-                          .make(),
+                          .make()
+                          .px16(),
+
+                      "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum."
+                          .text
+                          .textStyle(context.captionStyle)
+                          .make()
+                          .px16(),
                     ],
                   ).py32(),
                   color: const Color.fromARGB(255, 255, 255, 255),
-                ),
+                ).wFull(context),
               ),
             ),
           ],

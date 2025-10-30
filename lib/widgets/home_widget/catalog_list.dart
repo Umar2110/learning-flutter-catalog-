@@ -59,8 +59,9 @@ class CatalogItem extends StatelessWidget {
                   children: [
                     "\$${catalog.price}".text.bold.make(),
                     ElevatedButton(
-                      onPressed: () {},
-                      child: "Buy".text.make(),
+                      onPressed: () =>
+                          Navigator.pushNamed(context, MyRoutes.cartRoute),
+                      child: "Add to Cart".text.make(),
 
                       style: ButtonStyle(
                         shape: MaterialStateProperty.all(StadiumBorder()),
