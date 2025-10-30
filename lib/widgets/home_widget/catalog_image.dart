@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_catalouge/widgets/theme.dart';
+
 import 'package:velocity_x/velocity_x.dart';
 
 class CatalogImage extends StatelessWidget {
@@ -11,6 +11,6 @@ class CatalogImage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Image.network(
       image,
-    ).box.rounded.p8.color(MyTheme.grey).make().p16().w32(context);
+    ).box.rounded.p8.color(context.canvasColor).make().p16().w32(context);
   }
 }

@@ -14,7 +14,10 @@ class HomeDetailsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        foregroundColor: context.primaryColor,
+      ),
       bottomNavigationBar: ButtonBar(
         buttonPadding: Vx.mOnly(right: 16),
         alignment: MainAxisAlignment.spaceBetween,
@@ -22,17 +25,17 @@ class HomeDetailsPage extends StatelessWidget {
           "\$${catalog.price}".text.bold.xl3.make(),
           ElevatedButton(
             onPressed: () => Navigator.pushNamed(context, MyRoutes.cartRoute),
-            child: "Add to Cart".text.xl.make(),
+            child: "Add to Cart".text.color(context.primaryColor).xl.make(),
 
             style: ButtonStyle(
               shape: MaterialStateProperty.all(StadiumBorder()),
-              backgroundColor: MaterialStateProperty.all(MyTheme.grey),
+              backgroundColor: MaterialStateProperty.all(context.cardColor),
             ),
           ).w40(context),
         ],
       ).px8(),
 
-      backgroundColor: const Color.fromARGB(255, 250, 246, 246),
+      backgroundColor: context.cardColor,
       body: SafeArea(
         left: false,
         right: false,
@@ -54,11 +57,12 @@ class HomeDetailsPage extends StatelessWidget {
                   child: Column(
                     children: [
                       catalog.name.text.lg
-                          .color(MyTheme.darkBluish)
+                          .color(context.primaryColor)
                           .xl3
                           .bold
                           .make(),
                       catalog.desc.text
+                          .color(context.primaryColor)
                           .textStyle(context.captionStyle)
                           .xs
                           .make()
@@ -71,7 +75,7 @@ class HomeDetailsPage extends StatelessWidget {
                           .px16(),
                     ],
                   ).py32(),
-                  color: const Color.fromARGB(255, 255, 255, 255),
+                  color: context.canvasColor,
                 ).wFull(context),
               ),
             ),

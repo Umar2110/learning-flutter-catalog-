@@ -39,44 +39,61 @@ class CatalogItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return VxBox(
-      child: Row(
-        children: [
-          Hero(
-            tag: Key(catalog.id.toString()),
+          child: Row(
+            children: [
+              Hero(
+                tag: Key(catalog.id.toString()),
 
-            child: CatalogImage(image: catalog.image),
-          ),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                catalog.name.text.lg.color(MyTheme.darkBluish).bold.make(),
-                catalog.desc.text.textStyle(context.captionStyle).make(),
-                ButtonBar(
-                  buttonPadding: Vx.mOnly(right: 16),
-                  alignment: MainAxisAlignment.spaceBetween,
+                child: CatalogImage(image: catalog.image),
+              ),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    "\$${catalog.price}".text.bold.make(),
-                    ElevatedButton(
-                      onPressed: () =>
-                          Navigator.pushNamed(context, MyRoutes.cartRoute),
-                      child: "Add to Cart".text.make(),
+                    catalog.name.text.lg
+                        .color(context.primaryColor)
+                        .bold
+                        .make(),
+                    catalog.desc.text
+                        .color(context.primaryColor)
+                        .textStyle(context.captionStyle)
+                        .make(),
+                    ButtonBar(
+                      buttonPadding: Vx.mOnly(right: 16),
+                      alignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        "\$${catalog.price}".text
+                            .color(context.primaryColor)
+                            .bold
+                            .make(),
+                        ElevatedButton(
+                          onPressed: () =>
+                              Navigator.pushNamed(context, MyRoutes.cartRoute),
+                          child: "Add to Cart".text
+                              .color(context.primaryColor)
+                              .make(),
 
-                      style: ButtonStyle(
-                        shape: MaterialStateProperty.all(StadiumBorder()),
-                        backgroundColor: MaterialStateProperty.all(
-                          MyTheme.grey,
+                          style: ButtonStyle(
+                            shape: MaterialStateProperty.all(StadiumBorder()),
+                            backgroundColor: MaterialStateProperty.all(
+                              context.canvasColor,
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
+                      ],
+                    ).px8(),
                   ],
-                ).px8(),
-              ],
-            ),
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
-    ).white.roundedLg.square(120).make().py2().wHalf(context);
+        )
+        .color(context.cardColor)
+        .roundedLg
+        .square(120)
+        .make()
+        .py2()
+        .wHalf(context);
   }
 }

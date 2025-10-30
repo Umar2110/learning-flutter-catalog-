@@ -11,8 +11,6 @@ import 'package:velocity_x/velocity_x.dart';
 
 import 'package:flutter_catalouge/models/catalog.dart';
 
-import '../widgets/theme.dart';
-
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -46,9 +44,10 @@ class _HomePageState extends State<HomePage> {
       floatingActionButton: FloatingActionButton(
         onPressed: () => Navigator.pushNamed(context, MyRoutes.cartRoute),
         child: Icon(CupertinoIcons.cart),
-        backgroundColor: MyTheme.grey,
+        backgroundColor: Theme.of(context).canvasColor,
+        foregroundColor: context.primaryColor,
       ),
-      backgroundColor: MyTheme.grey,
+      backgroundColor: context.canvasColor,
       body: SafeArea(
         child: Container(
           padding: Vx.m32,
